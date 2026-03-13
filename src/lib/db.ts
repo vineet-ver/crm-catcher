@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 const MONGODB_URI =
-  process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/auto_capture_lead_system";
+  process.env.MONGODB_URI || "mongodb+srv://priyanshushukla138_db_user:a3K9ovp2t7sLmsEY@crmvercel.qscg5m8.mongodb.net/?appName=Crmvercel";
 
 type CachedConnection = {
   conn: typeof mongoose | null;
