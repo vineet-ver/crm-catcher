@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Auto-Capture Lead Form & Form Interaction Tracking System
 
-## Getting Started
+Modern full-stack SaaS demo built with Next.js, MongoDB, Chart.js, Tailwind CSS, and Socket.io. The app simulates how marketing software tracks visitor form interaction, detects browser autofill, and stores draft leads even when a visitor never clicks submit.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Landing page with premium SaaS UI and delayed popup lead form
+- 60-second popup trigger plus manual demo launch CTA
+- Draft lead autosave on typing, field changes, and autofill detection
+- Immediate draft save when the phone field becomes non-empty
+- Visitor session tracking for device, browser, language, timezone, and duration
+- Admin dashboard with KPI cards, Chart.js analytics, live socket refresh, filters, search, pagination, and CSV export
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Next.js App Router with TypeScript
+- MongoDB with Mongoose
+- Socket.io for real-time updates
+- Tailwind CSS v4
+- Chart.js via react-chartjs-2
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup
 
-## Learn More
+1. Create a `.env.local` or `.env` file from `.env.example`.
+2. Start MongoDB locally or provide a hosted MongoDB URI.
+3. Install dependencies with `npm install`.
+4. Run the app with `npm run dev`.
+5. Open `http://localhost:3000` for the landing demo and `http://localhost:3000/dashboard` for the admin console.
 
-To learn more about Next.js, take a look at the following resources:
+## Core API Routes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `POST /api/session`
+- `POST /api/draft-lead`
+- `POST /api/submit-lead`
+- `GET /api/leads`
+- `GET /api/leads/export`
+- `GET /api/analytics`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notes
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The app uses a custom Next.js server so Socket.io and route handlers share one process.
+- The dashboard intentionally has no auth in this iteration because the scope was explicitly changed during planning.
+- Draft leads upsert by `sessionId`, which keeps repeated edits in a single lead row for the active visitor session.
